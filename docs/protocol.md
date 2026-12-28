@@ -1,0 +1,5 @@
+# Fenced migration
+
+The source lifecycle coordinator drains invocations and external effects, then the destination validates the current committed payload. An intent captures actor, source guard and destination, with a monotonic expected epoch. Cutover uses the same conditional authority record that governs writes. The source must not reopen admissions after an ambiguous receipt; resolve against the authoritative record. An advanced or conflicting state needs explicit supervisor recovery. A SourceUnchanged observation is not an authorization to resume if an outstanding remote request can still complete: ensure the uncertain request has settled or fence it with another authorized transition.
+
+The implementation is a Rust reference using an injected authority. It tests a committed transition with a lost acknowledgement, not actual remote process failure or runtime heap serialization. Authentication, durable intents, supervisor fencing, mailbox obligations and transport integration remain required.
