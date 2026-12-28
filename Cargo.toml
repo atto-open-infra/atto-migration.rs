@@ -1,0 +1,7 @@
+[package]
+name = "atto-migration"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+atto-fencing = { git = "https://github.com/atto-open-infra/atto-fencing.rs.git", rev = "55b58d00b87c1c7d4d8dbc533c9d530f77ecdd31" }
+atto-object-store = { git = "https://github.com/atto-open-infra/atto-object-store.rs.git", rev = "401689d9b568f9afca3654e0006a25e2abb3cc9c" }
